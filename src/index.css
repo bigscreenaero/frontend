@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-serif: "Outfit", sans-serif; /* Override serif to use Outfit for clean sans-serif styles */
+  
+  /* Overriding default slate colors:
+     In the app pages, they use:
+     - bg-slate-950 for page backgrounds -> map to #ffffff (White)
+     - bg-slate-900 for secondary boxes -> map to #f3f3f3 (Light Grey)
+     - text-slate-100 for primary text -> map to #0f1111 (Amazon Dark Charcoal)
+     - text-slate-400 for secondary text -> map to #565959 (Amazon Muted Grey)
+     - border-slate-900 / border-slate-800 for borders -> map to #e7e7e7 / #d5d9d9
+     - text-slate-300 / text-slate-200 -> map to #0f1111
+  */
+  --color-slate-50: #000000;
+  --color-slate-100: #000000;
+  --color-slate-200: #000000;
+  --color-slate-300: #000000;
+  --color-slate-400: #333333;
+  --color-slate-500: #333333;
+  --color-slate-600: #888888;
+  --color-slate-700: #cccccc;
+  --color-slate-800: #e7e7e7;
+  --color-slate-900: #f3f3f3;
+  --color-slate-950: #ffffff;
+
+  /* Overriding cyan with requested Teal-Blue (#007185) and variants:
+     - bg-cyan-400 for primary button/tag -> map to #007185
+     - text-cyan-400 for highlights -> map to #007185
+     - hover:bg-cyan-300 -> map to #008da6 (lighter teal-blue)
+  */
+  --color-cyan-50: #f0f7f9;
+  --color-cyan-100: #d6ebf0;
+  --color-cyan-200: #aed6df;
+  --color-cyan-300: #008da6;
+  --color-cyan-400: #007185;
+  --color-cyan-500: #005a6a;
+  --color-cyan-600: #004552;
+  --color-cyan-700: #00323c;
+  --color-cyan-800: #00222a;
+  --color-cyan-900: #00181e;
+  --color-cyan-950: #000c0f;
+
+  /* Overriding indigo with Amazon link blue/teal */
+  --color-indigo-50: #f0f7f9;
+  --color-indigo-100: #d6ebf0;
+  --color-indigo-200: #aed6df;
+  --color-indigo-300: #76bacb;
+  --color-indigo-400: #007185; /* Teal Link */
+  --color-indigo-500: #005a6a;
+  --color-indigo-600: #004552;
+  --color-indigo-700: #00323c;
+  --color-indigo-800: #00222a;
+  --color-indigo-900: #00181e;
+  --color-indigo-950: #000c0f;
+
+  /* Overriding violet with Amazon Header Dark Navy Blue:
+     This makes elements using violet map to the dark header theme!
+  */
+  --color-violet-50: #f2f5f9;
+  --color-violet-100: #e2e8f1;
+  --color-violet-200: #cbdaea;
+  --color-violet-300: #a7c3de;
+  --color-violet-400: #7ca5cf;
+  --color-violet-500: #232f3e; /* Amazon Dark Navy Blue */
+  --color-violet-600: #131921; /* Amazon Deep Navy Blue */
+  --color-violet-700: #0d1218;
+  --color-violet-800: #080b0f;
+  --color-violet-900: #040608;
+  --color-violet-950: #020304;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #eaeded; /* Standard Amazon backdrop grey */
+    color: #000000;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    color: #000000;
+    font-weight: 800; /* Extra bold headers */
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #eaeded;
+}
+::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Glassmorphism replaced with Amazon Clean Card Panels */
+.glass-panel {
+  background: #f5f5f5;
+  border: 1px solid #e7e7e7;
+  border-radius: 0px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.glass-panel-hover {
+  transition: all 0.2s ease;
+}
+.glass-panel-hover:hover {
+  border-color: #007185;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Glowing text effects disabled/mapped to solid colors for professional look */
+.text-glow-cyan {
+  text-shadow: none;
+  color: #007185;
+}
+
+.text-glow-gold {
+  text-shadow: none;
+  color: #007185;
+}
+
+/* Shimmer animation for card skeletons or loading */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.animate-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.03) 20%,
+    rgba(0, 0, 0, 0.05) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  animation: shimmer 2.5s infinite;
+  content: '';
+}
+
+/* Global text color overrides for solid bold black contrast */
+.text-white {
+  color: #000000 !important;
+  font-weight: 500;
+}
+
+.text-slate-950,
+.text-slate-900,
+.text-slate-100,
+.text-slate-200,
+.text-slate-300,
+.text-slate-400 {
+  color: #000000 !important;
+}
+
+/* Revert text colors back to light gray/white inside dark navy layouts (Navbar, Footer, etc.) */
+header .text-white,
+header nav .text-white,
+header span.text-white,
+header a.text-white,
+header button.text-white,
+header .text-gray-300,
+header .text-slate-100,
+header .text-slate-200,
+header .text-slate-300,
+header .text-slate-400,
+footer .text-white,
+footer span.text-white,
+footer a.text-white,
+footer .text-gray-300,
+footer .text-slate-100,
+footer .text-slate-200,
+footer .text-slate-300,
+footer .text-slate-400,
+.dark-accent-text,
+.dark-accent-text .text-white,
+.dark-accent-text .text-slate-100,
+.dark-accent-text .text-slate-200,
+.dark-accent-text .text-slate-300 {
+  color: #ffffff !important;
+}
+
+.dark-accent-text .text-slate-400,
+.dark-accent-text .text-slate-500 {
+  color: #94a3b8 !important; /* Muted light grey for secondary text inside dark areas */
+}
+
+header .text-gray-300,
+footer .text-gray-300 {
+  color: #d1d5db !important; /* Clean light gray on dark navy */
+}
+
+/* Global focus and click state highlights mapped to Amazon Teal/Blue (#007185) */
+*:focus,
+input:focus,
+button:focus,
+select:focus,
+textarea:focus {
+  outline-color: #007185 !important;
+}
+
+.focus\:ring-cyan-400:focus,
+.focus\:ring-cyan-500:focus,
+.focus\:ring-1:focus,
+.focus\:ring-2:focus {
+  --tw-ring-color: #007185 !important;
+}
+
+.focus\:border-cyan-400:focus,
+.focus\:border-cyan-500:focus,
+.focus\:border-cyan-600\:focus {
+  border-color: #007185 !important;
+}
+
+/* Force white text on all cyan/teal button backgrounds to maintain legibility */
+.bg-cyan-400,
+.bg-cyan-500,
+.hover\:bg-cyan-400:hover,
+.hover\:bg-cyan-500:hover,
+.hover\:bg-cyan-300:hover {
+  color: #ffffff !important;
+}
